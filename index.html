@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoSync Inventory - DEVICE B</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>GoSync Inventory</h1>
+      <p>Synchronization Client: <strong>DEVICE B</strong></p>
+    </div>
+    <span id="status" class="status">Checking server...</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Add Product</h2>
+      <form id="productForm">
+        <input id="productId" placeholder="Product ID e.g. P003" required>
+        <input id="productName" placeholder="Product name" required>
+        <input id="quantity" type="number" min="0" placeholder="Quantity" required>
+        <input id="price" type="number" min="0" step="0.01" placeholder="Price" required>
+        <button type="submit">Add Product</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>Inventory</h2>
+        <div>
+          <button id="refreshBtn">Refresh</button>
+          <button id="syncBtn">Sync Now</button>
+        </div>
+      </div>
+
+      <p id="message"></p>
+      <div id="inventory"></div>
+    </section>
+
+    <section class="card">
+      <h2>How to test synchronization</h2>
+      <ol>
+        <li>Run the Go server.</li>
+        <li>Open Device A and Device B in separate browser tabs.</li>
+        <li>Change a product quantity on one device.</li>
+        <li>Click <strong>Sync Now</strong>.</li>
+        <li>Click <strong>Sync Now</strong> on the other device.</li>
+        <li>Both devices should display the latest server inventory.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    window.device-B == "device-B";
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
